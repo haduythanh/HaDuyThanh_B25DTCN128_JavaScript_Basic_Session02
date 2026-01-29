@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let BookName = prompt("Tên sách");
+      let UserName = prompt("Tên người mượn");
+      let Like = Number(prompt("Mức độ yêu thích"));
+
+      console.log(`Tên sách: ${BookName}`);
+      console.log(`Tên người mượn: ${UserName}`);
+
+      switch (Like) {
+        case 1:
+          console.log("Sách này bạn có thể cân nhắc mượn lại sau!");
+          break;
+        case 2:
+          console.log("Sách này bạn có thể cân nhắc mượn lại sau!");
+          break;
+        case 3:
+          console.log("Sách này khá ổn, có thể mượn");
+          break;
+        case 4:
+          console.log("Đây là cuốn sách yêu thích của bạn, hãy đọc ngay!");
+          break;
+        case 5:
+          console.log("Đây là cuốn sách yêu thích của bạn, hãy đọc ngay!");
+          break;
+        default:
+          console.log("Lỗi chọn lại mức độ yêu thích 1-5");
+          break;
+      }
+    </script>
+  </body>
+</html>

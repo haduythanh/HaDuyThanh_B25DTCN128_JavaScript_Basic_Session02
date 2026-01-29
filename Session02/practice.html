@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let money = 0;
+      let userName = prompt("Tên người dùng: ");
+      let role = prompt("Vai trò: ");
+      let blance = Number(prompt("Số dư tài khoản thẻ: "));
+      let card = prompt("Trạng thái thẻ thư viện: ");
+      let dayExprice = Number(prompt("Số ngày quá hạn trả sách: "));
+
+      let roleMessage = "";
+      switch (role) {
+        case "admin":
+          roleMessage = "Chào Admin, bạn có toàn quyền hệ thống";
+          break;
+        case "student":
+          roleMessage = "Chào sinh viên, bạn có thể mượn sách";
+          break;
+        case "guest":
+          roleMessage = "Chào khách, bạn chỉ có thể đọc tại chỗ";
+          break;
+        default:
+          roleMessage = "Lỗi: Vai trò không hợp lệ!";
+          break;
+      }
+
+      if (blance < 0) {
+        console.log("Tài khoản thẻ hết tiền!");
+      } else {
+        console.log("Tiếp tục mượn sách");
+      }
+
+      let statusCard = "";
+      if (card === "true") {
+        statusCard = "ĐƯỢC PHÉP MƯỢN SÁCH";
+      } else {
+        statusCard = "YÊU CẦU BỊ TỪ CHỐI!";
+      }
+
+      if (dayExprice <= 0) {
+        console.log("Cảm ơn bạn đã trả đúng hạn");
+      } else if (dayExprice <= 5) {
+        money = 5000 * dayExprice;
+      } else if (dayExprice <= 10) {
+        money = 10000 * dayExprice;
+      } else {
+        console.log(`
+        200000 VNĐ
+        TÀI KHOẢN BỊ KHÓA`);
+      }
+
+      console.log(`
+      --- HỆ THỐNG MƯỢN TRẢ ---
+        Người dùng: ${userName.trim().toUpperCase()}
+        Quyền hạn: ${roleMessage}
+        Kết quả mượn: ${statusCard}
+        Tình trạng trả sách: ${dayExprice}
+        Tiền phạt: ${money} VNĐ`);
+    </script>
+  </body>
+</html>
